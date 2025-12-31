@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<title>Calculator</title>
+	<link rel="icon" href="witc.png" type="image/icon">
+	<style>
+        .head 
+		{
+            border: 1px solid;
+            width: 448px;
+            height: 140px;
+            border-top-left-radius: 13px;
+            border-top-right-radius: 13px;
+        }
+
+        .body
+		{
+            border: 1px solid;
+            width: 449px;
+            height: 361px;
+            text-align: center;
+            border-bottom-left-radius: 15.100px;
+            border-bottom-right-radius: 13px;
+        }
+
+        .control
+		{
+            border: 1px solid;
+            width: 450px;
+            height: 504px;
+			background-color: gray;
+            margin-top: 2%;
+            margin-left: 34%;
+            border-radius: 15px;
+        }
+
+        #d1
+		{
+            margin-top: 12px;
+            margin-left: 14px;
+            border-radius: 4px;
+            height: 33px;
+            width: 230px;
+            text-align: center;
+            font-size: 24px;
+        }
+
+        #d2
+		{
+            margin-left: 37px;
+            border: none;
+            border-radius: 20px;
+            width: 120px;
+            height: 30px;
+            text-align: center;
+            font-size: 19px;
+        }
+        #d3
+		{
+            margin-top: 5px;
+            margin-left: 14px;
+            border-radius: 4px;
+            text-align: center;
+            height: 33px;
+            width: 230px;
+            font-size: 24px;
+        }
+        #d4
+	    {
+            margin-top: 1px;
+            border-radius: 8px;
+            border: 1.5px solid;
+            margin-left: 0px;
+            width: 442px;
+            height: 20px;
+            text-align: center;
+            font-size: 21px;
+        }
+
+        #bt1 {
+            height: 80px;
+            width: 250px;
+            border-radius: 7px;
+            border: none;
+            font-size: 60px;
+            box-shadow: 0 12px 17px 0 rgba(0, 0, 0, 0.3), 0 6px 10px 0 rgb(0, 0, 0);
+            background-color: lawngreen;
+        }
+
+        #bt2 {
+            height: 80px;
+            border-radius: 7px;
+            width: 250px;
+            background-color: red;
+            box-shadow: 0 12px 16px 0 rgba(0, 0, 0, 0.3), 0 6px 10px 0 rgba(0, 0, 0, 0.897);
+            border: none;
+            font-size: 60px;
+        }
+
+        #bt1:hover {
+            box-shadow: 0 12px 16px 0 rgba(128, 128, 128, 0.3), 0 6px 10px 0 rgb(128, 128, 128);
+            cursor: pointer;
+            font-size: 40px;
+        }
+
+        #bt2:hover {
+            box-shadow: 0 12px 16px 0 rgba(128, 128, 128, 0.3), 0 6px 10px 0 rgb(128, 128, 128);
+            cursor: pointer;
+            font-size: 40px;
+        }
+
+		#btn3
+		{	
+			margin-left: 1210px;
+			height: 70px;
+			width: 140px;
+			background-color: lightgray;
+			cursor: pointer;
+			font-size: 30px;
+			border: none;
+			border-radius: 10px;
+			color: white;
+			box-shadow: 0 4px 6px rgba(0, 0, 0, 0.24), 0 1px 3px rgba(0, 0, 0, 0.24);
+		}
+        #e2
+        {
+            color: black;
+            margin-left: 79%; cursor: pointer;
+          
+        }
+        body.dark-mode {
+            background-color: #373737; 
+            color: #ffffff; 
+        }
+
+        .dark-mode .control {
+            background-color: rgba(20, 19, 19, 0.404); /* Darker control background */
+        }
+        .dark-mode #e2
+        {
+            color: white; 
+        }
+        .dark-mode #btn3,
+        .dark-mode #bt1,
+        .dark-mode #bt2 {
+            background-color: rgba(29, 28, 28, 0.404); /* Darker button backgrounds */
+            color: white; /* Light text color */
+        }
+	</style>
+</head>
+<body onload="checkDarkModePreference()">
+	<form>
+	<a href="calc2.html"><input type="button" id="btn3" value="Pro"></a>
+	<div class="control">
+	  <div class="head">
+		<input type="number" id='d1'>
+		
+		<select id='d2'>
+			<option>Choose</option>
+			<option>+</option>
+			<option>-</option>
+			<option>*</option>
+ 			<option>/</option>     
+		</select>
+		  <input type="number" id='d3'><br><br>
+		      <input type="text" id=d4 readonly>
+	  </div>
+	  <div class="body">    
+		<br><input type="button" onclick="erro();" value="Enter" id="bt1"><br><br>
+		<input type="reset" value="Clear" id="bt2"><br><br><br><br><br><br>
+		<a id="e2" href="#" onclick="toggleDarkMode(); return false;"><svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" fill="currentColor" class="bi bi-sun-fill" viewBox="0 0 16 16">
+			<path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/>
+			</svg></a>
+	  </div>
+	</div>
+	</form> 	
+</body>
+	<script type="text/javascript">
+		function erro()
+		{
+			let a=document.getElementById('d1').value;
+			let c=document.getElementById('d2').value;
+			let b=document.getElementById('d3').value;
+			let ans;				
+
+			if (c =='+')
+			{
+				ans=parseInt(a) + parseInt(b);
+			}
+ 			else if (c=='-')
+			{
+				ans=parseInt(a) - parseInt(b);
+			}
+			else if (c=='/')
+			{
+				ans=parseInt(a) / parseInt(b);
+			}
+			else if (c=='*')
+			{
+				ans=parseInt(a) * parseInt(b);
+			}
+			else 
+			{
+				ans='Error ! input is not valid or its incorrect..!';
+			}
+				
+			document.getElementById('d4').value = ans;
+			console.log(ans);							
+		}
+		// Function to check dark mode preference from localStorage
+        function checkDarkModePreference() {
+            const isDarkMode = localStorage.getItem('darkMode') === 'true';
+            if (isDarkMode) {
+                toggleDarkMode(); // Apply dark mode if it's enabled in local storage
+            }
+        }
+
+    // Function to toggle dark mode
+    function toggleDarkMode() {
+    var body = document.body;
+    var isDarkMode = body.classList.toggle("dark-mode");
+    
+    var elements = document.querySelectorAll("#btn3, .control");
+    elements.forEach(function(element) {
+        element.classList.toggle("dark-mode");    
+    });
+    
+    var iconElement = document.getElementById('e2');
+    if (isDarkMode) {
+        iconElement.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" class="bi bi-moon-fill" viewBox="0 0 16 16"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg>';
+    } else {
+        iconElement.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" fill="currentColor" class="bi bi-sun-fill" viewBox="0 0 16 16"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg>';
+    }
+  
+    // Save the dark mode preference to local storage
+    localStorage.setItem('darkMode', isDarkMode);
+}
+
+// Function to check dark mode preference on page load
+function checkDarkModePreference() {
+    var isDarkMode = localStorage.getItem('darkMode') === 'true';
+    if (isDarkMode) {
+        toggleDarkMode(); // Apply dark mode if it's enabled in local storage
+    }
+}
+		</script>
+</html>
